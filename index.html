@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Domain Replacer</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, sans-serif;
+    }
+
+    body{
+        background:#0f172a;
+        min-height:100vh;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:20px;
+    }
+
+    .box{
+        width:100%;
+        max-width:700px;
+        background:#111827;
+        border-radius:20px;
+        padding:25px;
+        box-shadow:0 0 30px rgba(0,0,0,0.4);
+    }
+
+    h2{
+        color:white;
+        margin-bottom:20px;
+        text-align:center;
+    }
+
+    label{
+        color:#cbd5e1;
+        display:block;
+        margin-bottom:8px;
+        margin-top:15px;
+        font-size:14px;
+    }
+
+    input, select{
+        width:100%;
+        padding:14px;
+        border:none;
+        border-radius:12px;
+        background:#1e293b;
+        color:white;
+        font-size:15px;
+        outline:none;
+    }
+
+    button{
+        width:100%;
+        padding:14px;
+        border:none;
+        border-radius:12px;
+        background:#2563eb;
+        color:white;
+        font-size:16px;
+        cursor:pointer;
+        margin-top:20px;
+        transition:0.3s;
+    }
+
+    button:hover{
+        background:#1d4ed8;
+    }
+
+    .output{
+        margin-top:20px;
+        background:#0f172a;
+        padding:15px;
+        border-radius:12px;
+        word-break:break-all;
+        color:#22c55e;
+        font-size:15px;
+    }
+
+    .copy-btn{
+        background:#16a34a;
+        margin-top:10px;
+    }
+
+    .copy-btn:hover{
+        background:#15803d;
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+
+    <h2>URL Domain Replacer</h2>
+
+    <label>Paste URL</label>
+    <input type="text" id="urlInput"
+        placeholder="https://a2.nextgenmedia.site/page/...">
+
+    <label>Select Domain</label>
+    <select id="domainSelect">
+        <option value="free.fire.jo3.org">free.fire.jo3.org</option>
+    </select>
+
+    <button onclick="replaceDomain()">Replace Domain</button>
+
+    <div class="output" id="result">
+        Result URL will appear here
+    </div>
+
+    <button class="copy-btn" onclick="copyResult()">Copy URL</button>
+
+</div>
+
+<script>
+function replaceDomain() {
+
+    let inputUrl = document.getElementById("urlInput").value.trim();
+    let newDomain = document.getElementById("domainSelect").value;
+
+    if(!inputUrl){
+        alert("Please enter URL");
+        return;
+    }
+
+    try{
+
+        let url = new URL(inputUrl);
+
+        // Replace only domain/subdomain
+        url.hostname = newDomain;
+
+        document.getElementById("result").innerText = url.toString();
+
+    }catch(e){
+        alert("Invalid URL");
+    }
+}
+
+function copyResult(){
+
+    let text = document.getElementById("result").innerText;
+
+    navigator.clipboard.writeText(text);
+
+    alert("Copied Successfully");
+}
+</script>
+
+</body>
+</html>
